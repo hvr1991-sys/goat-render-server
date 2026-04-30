@@ -1,8 +1,19 @@
 FROM node:20-slim
+
 WORKDIR /app
-COPY package.json ./
-RUN npm install
+
+RUN apt-get update && apt-get install -y \
+  ca-certificates \
+  && rm -rf /var/lib/apt/lists/*
+
+COPY package.json package-lock.json* ./
+
+RUN npm install --omit=dev
+
 COPY . .
-RUN mkdir uploads
+
+RUN mkdir -p uploads
+
 EXPOSE 8080
+
 CMD ["npm", "start"]

@@ -1,33 +1,15 @@
-# GOAT Render Server Railway
+# GOAT Render Server - Audio Stable
 
-Servidor Node.js com FFmpeg para converter/renderizar vídeos em MP4.
-
-## Arquivos
-- package.json
-- server.js
-- Dockerfile
+Versão para Railway com:
+- áudio preservado;
+- FPS estabilizado;
+- saída MP4;
+- porta 8080.
 
 ## Endpoints
-- GET /health
-- POST /render
-  - form-data:
-    - video: arquivo de vídeo
+GET /health
+POST /render
 
-## Deploy sem GitHub via Railway CLI
-
-1. Instalar Railway CLI:
-   npm install -g @railway/cli
-
-2. Fazer login:
-   railway login
-
-3. Entrar na pasta do projeto:
-   cd goat-render-server-railway
-
-4. Criar/linkar projeto:
-   railway init
-
-5. Subir:
-   railway up
-
-Depois pegue o domínio público em Railway > Settings > Networking > Generate Domain.
+## Upload
+Campo do form-data:
+video
