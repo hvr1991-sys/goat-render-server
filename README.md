@@ -1,15 +1,15 @@
-# GOAT Render Server - Audio Stable
+# GOAT Render Server - Whisper
 
-Versão para Railway com:
-- áudio preservado;
-- FPS estabilizado;
-- saída MP4;
-- porta 8080.
+Servidor Railway com:
+- POST /render: recebe WEBM do preview e devolve MP4
+- POST /transcribe: recebe vídeo, extrai áudio e transcreve com OpenAI Whisper
 
-## Endpoints
+## Variável obrigatória no Railway
+OPENAI_API_KEY
+
+## Teste
 GET /health
-POST /render
 
 ## Upload
-Campo do form-data:
+Campo form-data:
 video
